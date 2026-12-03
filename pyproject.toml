@@ -1,0 +1,13 @@
+[project]
+name = "local-storage-squared"
+version = "0.1.0"
+description = "Back up iPhone photos and videos to a USB drive, verified by hash."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "blake3",
+    "comtypes; sys_platform == 'win32'",
+    "pymobiledevice3",
+]
+
+[tool.uv]
+package = false

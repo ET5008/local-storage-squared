@@ -11,7 +11,7 @@ whenever it exits, until STATE.md says RUN COMPLETE, the deadline passes, or it 
 Keeps the PC awake while it runs. Never pushes; works only on the overnight-build branch.
 #>
 param(
-    [string]$Until = "08:00",
+    [string]$Until = "13:00",
     [int]$MaxStarts = 15,
     [int]$MaxStalls = 3,
     [switch]$Smoke
@@ -66,7 +66,7 @@ if ($Smoke) {
 Write-Status "Overnight run starting. Deadline $($deadline.ToString('ddd HH:mm')), up to $MaxStarts starts. Logs: $logDir"
 $stalls = 0
 for ($n = 1; $n -le $MaxStarts; $n++) {
-    if ((Get-Content $state -TotalCount 3) -match "RUN COMPLETE") { Write-Status "STATE.md says RUN COMPLETE."; break }
+    if ("$(Get-Content $state -TotalCount 1)".Trim() -eq "RUN COMPLETE") { Write-Status "STATE.md says RUN COMPLETE."; break }
     if ((Get-Date) -ge $deadline) { Write-Status "Deadline reached; not starting another session."; break }
 
     $beforeHead = (git rev-parse HEAD).Trim()

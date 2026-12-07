@@ -6,8 +6,35 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "blake3",
     "comtypes; sys_platform == 'win32'",
+    "exifread",
+    "fastapi",
+    "pydantic",
     "pymobiledevice3",
+    "uvicorn[standard]",
 ]
 
+[project.scripts]
+local-storage-squared = "local_storage_squared.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [tool.uv]
-package = false
+package = true
+
+[dependency-groups]
+dev = [
+    "httpx",
+    "pytest",
+    "pytest-timeout",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "hardware: requires a connected iPhone or USB drive",
+    "slow: may take many seconds",
+]
+addopts = "-m 'not hardware'"
+timeout = 120

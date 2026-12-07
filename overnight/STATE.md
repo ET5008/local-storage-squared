@@ -10,7 +10,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 
 | ID | Lane | Status | Notes |
 | --- | --- | --- | --- |
-| A0 | A | TODO | |
+| A0 | A | IN PROGRESS (10:32) | skeleton |
 | A1 | A | TODO | |
 | A2 | A | TODO | |
 | A3 | A | TODO | |
@@ -46,3 +46,4 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 
 ## Log
 - (time) entries, newest last
+- 10:32 lead start #1. Fresh tree, all tasks TODO. Deadline 13:00. Starting A0 (skeleton).

@@ -12,8 +12,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | --- | --- | --- | --- |
 | A0 | A | DONE d2b4598 | skeleton; conftest maps pytest exit 5→0 for empty suite (drop in final review) |
 | A1 | A | DONE 3061f53 | phone-safety test (reviewed; absent-mode flag fix applied) |
-| A2 | A | IN PROGRESS (11:56) | sources base + FakeSource |
-| A3 | A | TODO | |
+| A2 | A | DONE 5c3bf23 | sources base + FakeSource; reviewed, 4 findings fixed; 85 passed |
+| A3 | A | IN PROGRESS (12:12) | manifest (sqlite) |
 | A4 | A | TODO | |
 | A5 | A | TODO | |
 | A6 | A | TODO | |
@@ -31,7 +31,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | S1 | A | TODO | |
 | S2 | A | TODO | |
 | U1 | B | DONE 6f85939 | web scaffold; built in main tree web/ (worktree removed); verified npm build/lint/typecheck/test |
-| U2 | B | TODO | |
+| U2 | B | IN PROGRESS (12:12) | api client+types+msw (main tree web/) |
 | U3 | B | TODO | |
 | I1 | I | TODO | |
 | I2 | I | TODO | |

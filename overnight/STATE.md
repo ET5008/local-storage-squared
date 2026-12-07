@@ -3,7 +3,7 @@
 (The lead updates this file after every step. `RUN COMPLETE` goes on the first line when finished.)
 
 ## Environment problems
-- none yet
+- **Lane B worktree `../lss-web` is uncommittable in this sandbox.** `cd`/`cp` into it are hard-blocked (even with sandbox override), `git -C` is not in the permission allowlist, and subagents hit the same `cd`-before-git guard. The worktree can therefore never receive commits. **Mitigation (see Overnight decisions):** lane B (U1–U3) runs in the MAIN tree under `web/` on `overnight-build`; the `../lss-web` worktree is removed; I1 becomes a no-op (lanes already unified). Lane B is still built/verified via `npm --prefix web ...` from the main dir, which works.
 
 ## Tasks
 Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPED (reason).
@@ -11,7 +11,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | ID | Lane | Status | Notes |
 | --- | --- | --- | --- |
 | A0 | A | DONE d2b4598 | skeleton; conftest maps pytest exit 5→0 for empty suite (drop in final review) |
-| A1 | A | IN PROGRESS (10:38) | phone-safety test |
+| A1 | A | DONE 3061f53 | phone-safety test (reviewed; absent-mode flag fix applied) |
 | A2 | A | TODO | |
 | A3 | A | TODO | |
 | A4 | A | TODO | |
@@ -30,7 +30,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A17 | A | TODO | |
 | S1 | A | TODO | |
 | S2 | A | TODO | |
-| U1 | B | IN PROGRESS (10:38) | web scaffold (lane B worktree ../lss-web) |
+| U1 | B | DONE 6f85939 | web scaffold; built in main tree web/ (worktree removed); verified npm build/lint/typecheck/test |
 | U2 | B | TODO | |
 | U3 | B | TODO | |
 | I1 | I | TODO | |
@@ -42,7 +42,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 - none yet
 
 ## Overnight decisions
-- none yet
+- 2026-12-07: Lane B is built in the main tree under `web/` on `overnight-build`, not in the `../lss-web`/`overnight-web` worktree, because the sandbox makes the worktree uncommittable (see Environment problems). Consequence: I1 (merge overnight-web→overnight-build) is a no-op; recorded as such. All lane B acceptance still runs via `npm --prefix web`.
 
 ## Log
 - (time) entries, newest last

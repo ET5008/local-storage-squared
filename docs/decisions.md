@@ -9,6 +9,7 @@
 | 2026-12-06 | **The overnight run waives the milestone gates:** it goes M1 → M2 → M3 without stopping and writes `docs/reports/M1.md`, `M2.md` and `M3.md` plus `OVERNIGHT.md`. |
 | 2026-12-06 | **Fakes only overnight.** No agent touches the phone or a real drive. Anything that needs hardware is marked UNVERIFIED and goes on the morning checklist. |
 | 2026-12-06 | **The primary read path is AFC.** M0 is incomplete: AFC listing was measured, but there is no WPD data and no speed test. WPD is built as the fallback and flagged unverified. |
+| 2026-12-07 | **Overnight decision:** Lane B (React, `web/`) is developed on `overnight-build` in the main tree, not in a `../lss-web`/`overnight-web` worktree, because this run's sandbox cannot commit inside the worktree (`cd`/`git -C` blocked). I1's merge becomes a no-op. Does not change any runtime behaviour, the API contract, or the hard rules. |
 
 ### M3 web safeguards (accepted with the web-UI decision)
 - Listen on `127.0.0.1` only.

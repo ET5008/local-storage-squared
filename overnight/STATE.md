@@ -10,8 +10,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 
 | ID | Lane | Status | Notes |
 | --- | --- | --- | --- |
-| A0 | A | IN PROGRESS (10:32) | skeleton |
-| A1 | A | TODO | |
+| A0 | A | DONE d2b4598 | skeleton; conftest maps pytest exit 5→0 for empty suite (drop in final review) |
+| A1 | A | IN PROGRESS (10:38) | phone-safety test |
 | A2 | A | TODO | |
 | A3 | A | TODO | |
 | A4 | A | TODO | |
@@ -30,7 +30,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A17 | A | TODO | |
 | S1 | A | TODO | |
 | S2 | A | TODO | |
-| U1 | B | TODO | |
+| U1 | B | IN PROGRESS (10:38) | web scaffold (lane B worktree ../lss-web) |
 | U2 | B | TODO | |
 | U3 | B | TODO | |
 | I1 | I | TODO | |

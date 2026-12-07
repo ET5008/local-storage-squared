@@ -7,3 +7,6 @@ dist/
 
 # Spike output holds the phone's UDID, name and file names.
 spike/results/
+
+# Overnight run logs
+overnight/logs/

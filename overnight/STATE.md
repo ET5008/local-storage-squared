@@ -12,7 +12,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | --- | --- | --- | --- |
 | A0 | A | DONE d2b4598 | skeleton; conftest maps pytest exit 5→0 for empty suite (drop in final review) |
 | A1 | A | DONE 3061f53 | phone-safety test (reviewed; absent-mode flag fix applied) |
-| A2 | A | TODO | |
+| A2 | A | IN PROGRESS (11:56) | sources base + FakeSource |
 | A3 | A | TODO | |
 | A4 | A | TODO | |
 | A5 | A | TODO | |

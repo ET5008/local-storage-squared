@@ -1,0 +1,46 @@
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* Status variants — all meet WCAG AA (4.5:1) on their background */
+
+.idle {
+  color: var(--color-text-muted);
+  background: var(--color-border);
+}
+
+.ready {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.copying {
+  color: var(--color-info);
+  background: var(--color-info-bg);
+}
+
+.paused {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.done {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.error {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.warning {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}

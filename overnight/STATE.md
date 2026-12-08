@@ -15,8 +15,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A2 | A | DONE 5c3bf23 | sources base + FakeSource; reviewed, 4 findings fixed; 85 passed |
 | A3 | A | DONE faeb078 | manifest (sqlite); reviewed APPROVED, 105 passed. Known: create() is idempotent (CREATE IF NOT EXISTS) but docstring says it truncates — harmless, fix before M1 if touched |
 | A4 | A | DONE 6cedd4c | dates (exif/mp4 atoms); reviewed APPROVED, 121 passed. Note: v1-mvhd branch correct but untested |
-| A5 | A | IN PROGRESS (23:20) | drive BackupRoot + safe names + free space |
-| A6 | A | TODO | |
+| A5 | A | DONE b3fd1c4 | drive BackupRoot; reviewed APPROVED, 151 passed. KNOWN BUG (fix in A14): drive.py volume_filesystem's GetVolumeInformationW lacks ctypes argtypes/restype → pointer truncation on 64-bit; returns "" on real HW (seam mocked in tests). |
+| A6 | A | IN PROGRESS (23:30) | copier: stream+BLAKE3+verify, commit-lock, dedup, fault hooks |
 | A7 | A | TODO | |
 | A8 | A | TODO | |
 | A9 | A | TODO | |

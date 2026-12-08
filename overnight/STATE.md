@@ -17,8 +17,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A4 | A | DONE 6cedd4c | dates (exif/mp4 atoms); reviewed APPROVED, 121 passed. Note: v1-mvhd branch correct but untested |
 | A5 | A | DONE b3fd1c4 | drive BackupRoot; reviewed APPROVED, 151 passed. KNOWN BUG (fix in A14): drive.py volume_filesystem's GetVolumeInformationW lacks ctypes argtypes/restype → pointer truncation on 64-bit; returns "" on real HW (seam mocked in tests). |
 | A6 | A | DONE b5c1004 | copier: stream+BLAKE3+verify (unbuffered re-read + independent source re-read), commit-lock dedup/adopt, worker pool, LSS_FAULT hooks; reviewed APPROVED, 161 passed. A16 handoff: a source raised mid-stream (DeviceDisconnected/Locked) is NOT caught in copy_one — propagates via copy_many fut.result() and leaves a .partial (A5 cleanup reclaims next run); pause/resume is A16/core. |
-| A7 | A | IN PROGRESS (lead#1 night) | AfcSource: adapt spike afc; sync facade over asyncio thread; map errors; NoDriver detect |
-| A8 | A | TODO | |
+| A7 | A | DONE d4f113e | AfcSource: read-only sync facade over asyncio thread; pmd3 error mapping; NoDriver via sc query (mockable seam); sync/async-tolerant _maybe (pmd3 11.67.2 stat/listdir/fopen are SYNC); reviewed 2 rounds, APPROVED, 180 passed. UNVERIFIED: stat() dict keys (st_ifmt/st_size/st_mtime) + real async shape — hardware smoke test covers. |
+| A8 | A | IN PROGRESS (lead#1 night) | core.run_backup + events + report + CLI (M1: skip-by-key only) |
 | A9 | A | TODO | |
 | A10 | A | TODO | |
 | A11 | A | TODO | |
@@ -52,3 +52,4 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 - 23:20 A4 APPROVED → 6cedd4c (121 passed). U3 APPROVED → 39b6c31 (100 web tests). Lane B done through U3. Lane A now sequential; starting A5 (drive).
 - (lead start #1 of the night, deadline 08:00) Resumed from STATE.md. A6 was IN PROGRESS with uncommitted copier.py/events.py + tests/test_copier.py. Inspected tree: full suite green (161 passed, +10 copier tests). Work is good → keeping it. Dispatching fresh A6 reviewer before commit.
 - A6 reviewed APPROVED (blake3 already in pyproject; adopt/suffix loop + sqlite under commit_lock verified) → committed b5c1004 (161 passed). Starting A7 (AfcSource).
+- A7 round 1 CHANGES REQUESTED (blocker: stat/listdir/fopen awaited but sync in pmd3 11.67.2; read-after-close could hang). Fixed with _maybe helper + sync-fake test + not-running guard/timeout. Round 2 APPROVED → committed d4f113e (180 passed). Starting A8 (core+events+report+cli).

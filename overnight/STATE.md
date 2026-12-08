@@ -14,8 +14,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A1 | A | DONE 3061f53 | phone-safety test (reviewed; absent-mode flag fix applied) |
 | A2 | A | DONE 5c3bf23 | sources base + FakeSource; reviewed, 4 findings fixed; 85 passed |
 | A3 | A | DONE faeb078 | manifest (sqlite); reviewed APPROVED, 105 passed. Known: create() is idempotent (CREATE IF NOT EXISTS) but docstring says it truncates — harmless, fix before M1 if touched |
-| A4 | A | IN PROGRESS (23:05) | dates (exif/mp4 atoms) |
-| A5 | A | TODO | |
+| A4 | A | DONE 6cedd4c | dates (exif/mp4 atoms); reviewed APPROVED, 121 passed. Note: v1-mvhd branch correct but untested |
+| A5 | A | IN PROGRESS (23:20) | drive BackupRoot + safe names + free space |
 | A6 | A | TODO | |
 | A7 | A | TODO | |
 | A8 | A | TODO | |
@@ -32,7 +32,7 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | S2 | A | TODO | |
 | U1 | B | DONE 6f85939 | web scaffold; built in main tree web/ (worktree removed); verified npm build/lint/typecheck/test |
 | U2 | B | DONE 19a04e7 | api client+types+msw; prior draft fixed (vitest globals, reconnect timers), reviewed, DeviceInfo nullability fix applied; 29 web tests pass |
-| U3 | B | IN PROGRESS (23:05) | UI components + reducer state |
+| U3 | B | DONE 39b6c31 | UI components + reducer/controller; reviewed APPROVED, 100 web tests. Lane B complete until integration (I1-I4) |
 | I1 | I | TODO | |
 | I2 | I | TODO | |
 | I3 | I | TODO | |
@@ -49,3 +49,4 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 - 10:32 lead start #1. Fresh tree, all tasks TODO. Deadline 13:00. Starting A0 (skeleton).
 - 22:54 lead start (night run #1). Deadline 08:00. Resumed from STATE.md. Lane A suite green (105 passed) incl A3 manifest; U2 web work present but failing (lint+typecheck+2 tests). Plan: review A3 (lane A) + fix U2 (lane B) concurrently.
 - 23:05 A3 reviewed APPROVED → committed faeb078. U2 fixed (vitest globals + reconnect-timer API + DeviceInfo nullability) → committed 19a04e7 (29 web tests). Starting A4 (dates) + U3 (UI) concurrently.
+- 23:20 A4 APPROVED → 6cedd4c (121 passed). U3 APPROVED → 39b6c31 (100 web tests). Lane B done through U3. Lane A now sequential; starting A5 (drive).

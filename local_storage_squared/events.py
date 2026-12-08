@@ -34,7 +34,7 @@ widen the event union without breaking A6's call sites.
 from __future__ import annotations
 
 import dataclasses
-from typing import Callable, Literal
+from typing import Any, Callable, Literal
 
 __all__ = [
     "EventCallback",
@@ -42,6 +42,14 @@ __all__ = [
     "FileFailed",
     "CopyOutcome",
     "FailReason",
+    "Progress",
+    "Paused",
+    "Resumed",
+    "SourceSwitched",
+    "Finished",
+    "StateChanged",
+    "PauseReason",
+    "BackupState",
 ]
 
 # An events callback receives one event object per call. Typed as ``object``
@@ -83,3 +91,91 @@ class FileFailed:
     reason: FailReason
     attempts: int
     detail: str = ""
+
+
+# ---------------------------------------------------------------------------
+# A8: richer SSE-shaped events
+#
+# These mirror the api-contract SSE payloads so S1's broadcaster can forward
+# them with a near-identical ``data:`` JSON body. Field names here match the
+# contract's JSON keys, except ``SourceSwitched.from_source`` which maps to the
+# contract's ``from`` key (``from`` is a Python keyword and cannot be a field
+# name); the broadcaster renames it when serialising.
+# ---------------------------------------------------------------------------
+
+# status snapshot ``state`` values (api-contract GET /api/backup).
+BackupState = Literal[
+    "idle",
+    "preparing",
+    "copying",
+    "paused",
+    "finishing",
+    "done",
+    "cancelled",
+    "stopped",
+    "failed",
+]
+
+# ``paused`` event reason values.
+PauseReason = Literal["phone_disconnected", "phone_locked"]
+
+
+@dataclasses.dataclass(frozen=True)
+class Progress:
+    """Mirrors the contract's ``progress`` object (SSE ``progress`` event).
+
+    Emitted during copying. Byte/file counters are cumulative; ``current_files``
+    lists the files workers are actively copying right now.
+    """
+
+    total_files: int
+    done_files: int
+    failed_files: int
+    total_bytes: int
+    done_bytes: int
+    bytes_per_sec: int
+    eta_seconds: int | None
+    current_files: list[str]
+
+
+@dataclasses.dataclass(frozen=True)
+class Paused:
+    """SSE ``paused`` event: ``{"reason": ..., "message": ...}``."""
+
+    reason: PauseReason
+    message: str
+
+
+@dataclasses.dataclass(frozen=True)
+class Resumed:
+    """SSE ``resumed`` event: an empty ``{}`` payload."""
+
+
+@dataclasses.dataclass(frozen=True)
+class SourceSwitched:
+    """SSE ``source_switched`` event: ``{"from": ..., "to": ..., "reason": ...}``.
+
+    ``from_source`` carries the contract's ``from`` value (``from`` is a Python
+    keyword); the broadcaster emits it under the key ``from``.
+    """
+
+    from_source: str
+    to: str
+    reason: str
+
+
+@dataclasses.dataclass(frozen=True)
+class StateChanged:
+    """A change of the backup state machine (drives the SSE ``status`` event).
+
+    ``state`` is one of :data:`BackupState`.
+    """
+
+    state: BackupState
+
+
+@dataclasses.dataclass(frozen=True)
+class Finished:
+    """SSE ``finished`` event: carries the full report (as a dict)."""
+
+    report: dict[str, Any]

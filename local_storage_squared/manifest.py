@@ -181,7 +181,10 @@ class Manifest:
             raise FileNotFoundError(f"Manifest not found: {path}")
         con: sqlite3.Connection | None = None
         try:
-            con = sqlite3.connect(str(path))
+            # check_same_thread=False: the copier's worker pool (copy_many)
+            # touches the connection from worker threads, but only ever under
+            # the shared commit_lock, so access stays serialised and safe.
+            con = sqlite3.connect(str(path), check_same_thread=False)
             con.execute("PRAGMA journal_mode=DELETE")
             con.execute("PRAGMA synchronous=FULL")
             con.row_factory = sqlite3.Row
@@ -208,7 +211,9 @@ class Manifest:
     @staticmethod
     def _connect(path: Path) -> sqlite3.Connection:
         """Open a sqlite3 connection with required pragmas."""
-        con = sqlite3.connect(str(path))
+        # check_same_thread=False: see Manifest.open — the connection is only
+        # ever used under the copier's commit_lock, so cross-thread use is safe.
+        con = sqlite3.connect(str(path), check_same_thread=False)
         con.execute("PRAGMA journal_mode=DELETE")
         con.execute("PRAGMA synchronous=FULL")
         con.row_factory = sqlite3.Row

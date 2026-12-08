@@ -28,6 +28,20 @@ $state = Join-Path $repo "overnight\STATE.md"
 function Write-Status([string]$msg) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $msg) }
 function Stop-Run([string]$msg) { Write-Host "ERROR: $msg" -ForegroundColor Red; exit 1 }
 
+# Parses "resets 4pm" / "resets 4:30pm" from Claude's usage-limit message. Returns the next such
+# local time plus 2 minutes; if the message can't be parsed, 30 minutes from now.
+function Get-LimitReset([string]$text) {
+    if ($text -match "resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)") {
+        $h = [int]$Matches[1] % 12
+        if ($Matches[3] -eq "pm") { $h += 12 }
+        $m = if ($Matches[2]) { [int]$Matches[2] } else { 0 }
+        $t = (Get-Date).Date.AddHours($h).AddMinutes($m + 2)
+        if ($t -lt (Get-Date)) { $t = $t.AddDays(1) }
+        return $t
+    }
+    return (Get-Date).AddMinutes(30)
+}
+
 # ---- Pre-flight ----
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { Stop-Run "claude is not on PATH." }
 if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
@@ -75,8 +89,19 @@ for ($n = 1; $n -le $MaxStarts; $n++) {
     Write-Status "Start $n -> $log"
 
     $prompt = "Read overnight/ORCHESTRATOR.md and follow it exactly. This is lead start number $n of the night; the hard deadline is $($deadline.ToString('HH:mm')) local time, so prioritise finishing and recording tasks over starting new ones when it is near. Resume from overnight/STATE.md."
-    & claude -p $prompt @claudeArgs 2>&1 | Tee-Object -FilePath $log
+    $out = & claude -p $prompt @claudeArgs 2>&1 | Tee-Object -FilePath $log
     Write-Status "Start $n exited with code $LASTEXITCODE."
+
+    # Usage limit: sleep until it resets, then retry. Doesn't count as a start or a stall.
+    $text = ($out | Out-String)
+    if ($text -match "hit your .*limit") {
+        $resume = Get-LimitReset $text
+        if ($resume -ge $deadline) { Write-Status "Usage limit resets at $($resume.ToString('ddd HH:mm')), after the deadline. Stopping."; break }
+        Write-Status "Usage limit hit. Sleeping until $($resume.ToString('ddd HH:mm')), then resuming."
+        while ((Get-Date) -lt $resume) { Start-Sleep -Seconds 60 }
+        $n--
+        continue
+    }
 
     $afterHead = (git rev-parse HEAD).Trim()
     $afterState = (Get-FileHash $state).Hash

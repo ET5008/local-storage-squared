@@ -19,8 +19,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A6 | A | DONE b5c1004 | copier: stream+BLAKE3+verify (unbuffered re-read + independent source re-read), commit-lock dedup/adopt, worker pool, LSS_FAULT hooks; reviewed APPROVED, 161 passed. A16 handoff: a source raised mid-stream (DeviceDisconnected/Locked) is NOT caught in copy_one — propagates via copy_many fut.result() and leaves a .partial (A5 cleanup reclaims next run); pause/resume is A16/core. |
 | A7 | A | DONE d4f113e | AfcSource: read-only sync facade over asyncio thread; pmd3 error mapping; NoDriver via sc query (mockable seam); sync/async-tolerant _maybe (pmd3 11.67.2 stat/listdir/fopen are SYNC); reviewed 2 rounds, APPROVED, 180 passed. UNVERIFIED: stat() dict keys (st_ifmt/st_size/st_mtime) + real async shape — hardware smoke test covers. |
 | A8 | A | DONE 1ee61bc | core.run_backup (skip-by-key) + device_info; SSE-shaped events; Report + dated log; CLI backup/status/device + hidden --fake; mocked-AFC error tests added. Reviewed APPROVED (minor notes), 208 passed. Note: manifest open now check_same_thread=False (safe: workers touch conn only under commit_lock). Report breaks out duplicates vs run-row folding dups into skipped (intentional). --fake uses make_library(60,seed=1); LSS_FAKE_DEVICE_STATE seam for locked/untrusted. |
-| A9 | A | IN PROGRESS (lead#1 night) | M1 report (features 1,5,8,9) |
-| A10 | A | TODO | |
+| A9 | A | DONE 30a1133 | M1 report docs/reports/M1.md: feat 5/8/9 PASS, feat 1 PASS(logic)/UNVERIFIED(≤10s timing + real AFC); 208 passed. **M1 COMPLETE.** Hardware owed: device timing, real AFC read, unbuffered re-read on real drive, stat() dict keys. |
+| A10 | A | IN PROGRESS (lead#1 night) | planner: listing×manifest → to-do/estimate/skip counts + missing/wrong-size recopy (decisions 6,7,15) |
 | A11 | A | TODO | |
 | A12 | A | TODO | |
 | A13 | A | TODO | |

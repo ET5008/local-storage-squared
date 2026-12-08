@@ -50,3 +50,4 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 - 22:54 lead start (night run #1). Deadline 08:00. Resumed from STATE.md. Lane A suite green (105 passed) incl A3 manifest; U2 web work present but failing (lint+typecheck+2 tests). Plan: review A3 (lane A) + fix U2 (lane B) concurrently.
 - 23:05 A3 reviewed APPROVED → committed faeb078. U2 fixed (vitest globals + reconnect-timer API + DeviceInfo nullability) → committed 19a04e7 (29 web tests). Starting A4 (dates) + U3 (UI) concurrently.
 - 23:20 A4 APPROVED → 6cedd4c (121 passed). U3 APPROVED → 39b6c31 (100 web tests). Lane B done through U3. Lane A now sequential; starting A5 (drive).
+- (lead start #1 of the night, deadline 08:00) Resumed from STATE.md. A6 was IN PROGRESS with uncommitted copier.py/events.py + tests/test_copier.py. Inspected tree: full suite green (161 passed, +10 copier tests). Work is good → keeping it. Dispatching fresh A6 reviewer before commit.

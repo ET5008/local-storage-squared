@@ -16,8 +16,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A3 | A | DONE faeb078 | manifest (sqlite); reviewed APPROVED, 105 passed. Known: create() is idempotent (CREATE IF NOT EXISTS) but docstring says it truncates — harmless, fix before M1 if touched |
 | A4 | A | DONE 6cedd4c | dates (exif/mp4 atoms); reviewed APPROVED, 121 passed. Note: v1-mvhd branch correct but untested |
 | A5 | A | DONE b3fd1c4 | drive BackupRoot; reviewed APPROVED, 151 passed. KNOWN BUG (fix in A14): drive.py volume_filesystem's GetVolumeInformationW lacks ctypes argtypes/restype → pointer truncation on 64-bit; returns "" on real HW (seam mocked in tests). |
-| A6 | A | IN PROGRESS (23:30) | copier: stream+BLAKE3+verify, commit-lock, dedup, fault hooks |
-| A7 | A | TODO | |
+| A6 | A | DONE b5c1004 | copier: stream+BLAKE3+verify (unbuffered re-read + independent source re-read), commit-lock dedup/adopt, worker pool, LSS_FAULT hooks; reviewed APPROVED, 161 passed. A16 handoff: a source raised mid-stream (DeviceDisconnected/Locked) is NOT caught in copy_one — propagates via copy_many fut.result() and leaves a .partial (A5 cleanup reclaims next run); pause/resume is A16/core. |
+| A7 | A | IN PROGRESS (lead#1 night) | AfcSource: adapt spike afc; sync facade over asyncio thread; map errors; NoDriver detect |
 | A8 | A | TODO | |
 | A9 | A | TODO | |
 | A10 | A | TODO | |
@@ -51,3 +51,4 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 - 23:05 A3 reviewed APPROVED → committed faeb078. U2 fixed (vitest globals + reconnect-timer API + DeviceInfo nullability) → committed 19a04e7 (29 web tests). Starting A4 (dates) + U3 (UI) concurrently.
 - 23:20 A4 APPROVED → 6cedd4c (121 passed). U3 APPROVED → 39b6c31 (100 web tests). Lane B done through U3. Lane A now sequential; starting A5 (drive).
 - (lead start #1 of the night, deadline 08:00) Resumed from STATE.md. A6 was IN PROGRESS with uncommitted copier.py/events.py + tests/test_copier.py. Inspected tree: full suite green (161 passed, +10 copier tests). Work is good → keeping it. Dispatching fresh A6 reviewer before commit.
+- A6 reviewed APPROVED (blake3 already in pyproject; adopt/suffix loop + sqlite under commit_lock verified) → committed b5c1004 (161 passed). Starting A7 (AfcSource).

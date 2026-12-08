@@ -13,8 +13,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | A0 | A | DONE d2b4598 | skeleton; conftest maps pytest exit 5→0 for empty suite (drop in final review) |
 | A1 | A | DONE 3061f53 | phone-safety test (reviewed; absent-mode flag fix applied) |
 | A2 | A | DONE 5c3bf23 | sources base + FakeSource; reviewed, 4 findings fixed; 85 passed |
-| A3 | A | IN PROGRESS (12:12) | manifest (sqlite) |
-| A4 | A | TODO | |
+| A3 | A | DONE faeb078 | manifest (sqlite); reviewed APPROVED, 105 passed. Known: create() is idempotent (CREATE IF NOT EXISTS) but docstring says it truncates — harmless, fix before M1 if touched |
+| A4 | A | IN PROGRESS (23:05) | dates (exif/mp4 atoms) |
 | A5 | A | TODO | |
 | A6 | A | TODO | |
 | A7 | A | TODO | |
@@ -31,8 +31,8 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 | S1 | A | TODO | |
 | S2 | A | TODO | |
 | U1 | B | DONE 6f85939 | web scaffold; built in main tree web/ (worktree removed); verified npm build/lint/typecheck/test |
-| U2 | B | IN PROGRESS (12:12) | api client+types+msw (main tree web/) |
-| U3 | B | TODO | |
+| U2 | B | DONE 19a04e7 | api client+types+msw; prior draft fixed (vitest globals, reconnect timers), reviewed, DeviceInfo nullability fix applied; 29 web tests pass |
+| U3 | B | IN PROGRESS (23:05) | UI components + reducer state |
 | I1 | I | TODO | |
 | I2 | I | TODO | |
 | I3 | I | TODO | |
@@ -47,3 +47,5 @@ Status is one of: TODO, IN PROGRESS (time), DONE (sha), BLOCKED (reason), SKIPPE
 ## Log
 - (time) entries, newest last
 - 10:32 lead start #1. Fresh tree, all tasks TODO. Deadline 13:00. Starting A0 (skeleton).
+- 22:54 lead start (night run #1). Deadline 08:00. Resumed from STATE.md. Lane A suite green (105 passed) incl A3 manifest; U2 web work present but failing (lint+typecheck+2 tests). Plan: review A3 (lane A) + fix U2 (lane B) concurrently.
+- 23:05 A3 reviewed APPROVED → committed faeb078. U2 fixed (vitest globals + reconnect-timer API + DeviceInfo nullability) → committed 19a04e7 (29 web tests). Starting A4 (dates) + U3 (UI) concurrently.

@@ -410,6 +410,36 @@ class Manifest:
         )
         return {(row[0], row[1], row[2]) for row in cur.fetchall()}
 
+    def ok_rows_for_device(
+        self, device_id: str
+    ) -> dict[tuple[str, int, int], dict[str, Any]]:
+        """
+        Return a map from the natural key ``(source_path, source_size,
+        source_mtime)`` to ``{"dest_path", "source_size"}`` for every
+        ``status='ok'`` row of *device_id*.
+
+        The planner's decision-7 recheck needs each ``ok`` row's destination
+        path and expected size to confirm the file is still on the drive. Like
+        :meth:`ok_keys_for_device`, this is loaded once per run (a single
+        query) rather than queried per file, so it stays within the 50,000-item
+        / 60 s target.
+        """
+        cur = self._con.execute(
+            """
+            SELECT source_path, source_size, source_mtime, dest_path
+              FROM files
+             WHERE device_id = ? AND status = 'ok'
+            """,
+            (device_id,),
+        )
+        rows: dict[tuple[str, int, int], dict[str, Any]] = {}
+        for source_path, source_size, source_mtime, dest_path in cur.fetchall():
+            rows[(source_path, source_size, source_mtime)] = {
+                "dest_path": dest_path,
+                "source_size": source_size,
+            }
+        return rows
+
     # ------------------------------------------------------------------
     # Runs
     # ------------------------------------------------------------------

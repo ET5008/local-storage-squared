@@ -1,0 +1,62 @@
+name: Feature proposal
+description: A new capability with its own scope (new screens, new flows, new data). For a tweak to something that already exists, use "Small add-on".
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a **new feature** — something with its own scope, not a tweak to an existing screen.
+        Proposals are not commitments to build. Small tweaks belong in **Small add-on**.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What is missing or painful today?
+      placeholder: Two people back up their phones on this PC and their history and drive choices get mixed together.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it would do
+      description: The feature in a few sentences.
+      placeholder: User accounts — pick a profile on launch; each profile has its own backup drive, settings and run history.
+    validations:
+      required: true
+  - type: textarea
+    id: scope-in
+    attributes:
+      label: "Scope: in"
+      description: What this proposal covers.
+      placeholder: |
+        - Profile picker on launch
+        - Per-profile drive + history
+    validations:
+      required: true
+  - type: textarea
+    id: scope-out
+    attributes:
+      label: "Scope: out"
+      description: What this proposal deliberately does not cover.
+      placeholder: |
+        - Passwords / login
+        - Cloud sync of profiles
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A user flow, rough mockup (ASCII is fine), or screenshot.
+      placeholder: "Launch → 'Who is backing up?' [Sam] [Alex] [+ New] → normal device screen, scoped to that profile"
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size guess
+      options:
+        - S
+        - M
+        - L
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions

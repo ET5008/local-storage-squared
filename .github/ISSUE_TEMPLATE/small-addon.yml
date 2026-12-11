@@ -1,0 +1,44 @@
+name: Small add-on
+description: A small tweak to something that already exists. If it needs its own scope or new screens, use "Feature proposal" instead.
+title: "[Add-on] "
+labels: ["addon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A **small add-on** extends an existing part of the app — a button, a field, a bit of text, an API option.
+        If it needs its own scope or new screens, use **Feature proposal** instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which existing part it extends
+      options:
+        - Device card
+        - Drive picker
+        - Preflight
+        - Backup button
+        - Progress view
+        - Pause banner
+        - Report
+        - How it works
+        - Server/API
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: tweak
+    attributes:
+      label: The tweak
+      placeholder: Pause button next to Cancel during a backup, so I can pause without unplugging the phone.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: How it would look or behave.
+      placeholder: "Progress view: [Pause] [Cancel] → banner 'Paused by you — Resume'"
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
